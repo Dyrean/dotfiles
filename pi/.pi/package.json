@@ -7,8 +7,10 @@
     "agent/extensions/*"
   ],
   "scripts": {
-    "check": "npm run check --workspace=pi-web-tools-extension",
-    "test:web-tools": "npm run test --workspace=pi-web-tools-extension"
+    "typecheck": "tsc --noEmit",
+    "test:save-md": "npm run check --workspace=pi-save-md-extension",
+    "test:cloak": "node --import tsx --test agent/extensions/pi-cloak/redaction.test.ts",
+    "check": "npm run typecheck && npm run test:save-md && npm run test:cloak"
   },
   "dependencies": {
     "@earendil-works/pi-ai": "^0.74.1",

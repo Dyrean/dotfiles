@@ -266,15 +266,15 @@ export default function (pi: ExtensionAPI) {
       return { ...part, text: cloakedText };
     });
 
-    const structured = event.structuredContent === undefined
+    const details = event.details === undefined
       ? undefined
-      : redactJson(event.structuredContent, state.outputPatterns, state.config);
-    changed ||= structured?.changed === true;
+      : redactJson(event.details, state.outputPatterns, state.config);
+    changed ||= details?.changed === true;
 
     if (!changed) return undefined;
     return {
       content,
-      ...(structured ? { structuredContent: structured.value } : {}),
+      ...(details?.changed ? { details: details.value } : {}),
     };
   });
 }

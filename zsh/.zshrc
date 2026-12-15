@@ -1,9 +1,18 @@
+# Deduplicate PATH entries
+typeset -U path
+
 # Set the directory we want to store zinit and plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 
-export PATH=$HOME/.local/bin:$PATH
-export PATH=$HOME/.cargo/bin:$PATH
-export PATH=$HOME/go/bin:$PATH
+export BUN_INSTALL="$HOME/.bun"
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  "$HOME/go/bin"
+  "$BUN_INSTALL/bin"
+  "$HOME/.npm-global/bin"
+  $path
+)
 
 # Set Default Editor Zed
 export EDITOR="zeditor --wait"
@@ -11,20 +20,15 @@ export VISUAL="$EDITOR"
 
 # Download Zinit, if it's not there yet
 if [ ! -d "$ZINIT_HOME" ]; then
-   mkdir -p "$(dirname $ZINIT_HOME)"
+   mkdir -p "$(dirname "$ZINIT_HOME")"
    git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
 
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Add in zsh plugins
+# Add completion plugins & snippets before compinit
 zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light Aloxaf/fzf-tab
-
-# Add in snippets
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
 zinit snippet OMZP::command-not-found
@@ -33,18 +37,19 @@ zinit snippet OMZP::command-not-found
 autoload -Uz compinit && compinit
 zinit cdreplay -q
 
+# Load interactive plugins after compinit
+zinit light Aloxaf/fzf-tab
+zinit light zsh-users/zsh-autosuggestions
+
 # Keybindings
 bindkey -v
 bindkey "^p" history-search-backward
 bindkey "^n" history-search-forward
-bindkey "^[w" kill-region
 
 # History
 HISTSIZE=1000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
 setopt sharehistory
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
@@ -53,11 +58,12 @@ setopt hist_ignore_dups
 setopt hist_find_no_dups
 
 # Completion styling
+command -v dircolors >/dev/null 2>&1 && eval "$(dircolors -b)"
 zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
 zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"
 zstyle ":completion:*" menu no
-zstyle ":fzf-tab:complete:cd:*" fzf-preview "ls --color $realpath"
-zstyle ":fzf-tab:complete:__zoxide_z:*" fzf-preview "ls --color $realpath"
+zstyle ":fzf-tab:complete:cd:*" fzf-preview 'ls --color $realpath'
+zstyle ":fzf-tab:complete:__zoxide_z:*" fzf-preview 'ls --color $realpath'
 
 # Use fd instead of fzf
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
@@ -65,7 +71,6 @@ export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
 # Aliases
 alias c="clear"
 alias neofetch="fastfetch"
-alias nvm="fnm"
 alias oc='opencode'
 alias zed='zeditor'
 
@@ -102,25 +107,16 @@ alias dl='docker logs --tail=100'
 alias dc='docker compose'
 
 # Shell integrations
-eval "$(zoxide init zsh)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+command -v uv >/dev/null 2>&1 && eval "$(uv generate-shell-completion zsh)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
-# bun completions
-[ -s "/home/dyrean/.bun/_bun" ] && source "/home/dyrean/.bun/_bun"
+# Vite+ bin & completions (https://viteplus.dev)
+[ -s "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# Laravel CLI
+[ -s "$HOME/.config/laravel-cli/env.sh" ] && . "$HOME/.config/laravel-cli/env.sh"
 
-# uv completions
-eval "$(uv generate-shell-completion zsh)"
-
-# Starship
-eval "$(starship init zsh)"
-
-# Generated for envman. Do not edit.
-[ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
-
-export PATH="$HOME/.npm-global/bin:$PATH"
-
-# Vite+ bin (https://viteplus.dev)
-. "/home/dyrean/.config/vite-plus/env"
+# Load syntax highlighting last so it wraps all widgets properly
+zinit light zsh-users/zsh-syntax-highlighting

@@ -6,9 +6,8 @@ Global pi config, synced via dotfiles and stowed into `~/.pi`.
 
 Treat this directory as the Pi-specific source of truth.
 
-- `pi/.pi/agent/` contains Pi-native config, extensions, and adapted skills
+- `pi/.pi/agent/` contains Pi-native config, extensions, and themes
 - `agents/.agents/` is the generic shared skill library
-- `opencode/.config/opencode/` is OpenCode-specific and should not be copied blindly into Pi
 
 When a generic skill is adapted for Pi, the Pi copy should be maintained here rather than treated as identical to the shared source.
 
@@ -19,7 +18,7 @@ Package-style global extensions stay in `agent/extensions/` so pi can still auto
 - `~/.pi/agent/extensions/*.ts`
 - `~/.pi/agent/extensions/*/index.ts`
 
-This directory is now the shared npm workspace root for extensions with their own `package.json` files.
+This directory is the shared npm workspace root for extensions with their own `package.json` files.
 
 Install or refresh all extension dependencies from here:
 
@@ -33,9 +32,12 @@ Run workspace checks:
 npm run check
 ```
 
-Current workspace-managed extensions live under:
+Current global extensions live under `agent/extensions/`:
 
-- `agent/extensions/web-tools`
-- `agent/extensions/pi-mcp`
+- `continue-after-compaction.ts`
+- `git-interceptor.ts`
+- `pi-cloak/`
+- `save-md/`
+- `whimsical.ts`
 
 After changing extension code, reload pi with `/reload`.

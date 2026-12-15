@@ -4,11 +4,29 @@
       "source": "npm:@plannotator/pi-extension",
       "skills": []
     },
-    "git:github.com/DietrichGebert/ponytail"
+    {
+      "source": "git:github.com/DietrichGebert/ponytail",
+      "skills": []
+    }
   ],
-  "lastChangelogVersion": "1.0.4",
+  "lastChangelogVersion": "1.10.0",
   "theme": "tokyo-night",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.6-sol",
-  "defaultThinkingLevel": "medium"
+  "defaultThinkingLevel": "medium",
+  "enableAnalytics": false,
+  "quietStartup": "header",
+  "cacheWarming": "streaming",
+  "defaultTools": [
+    "+codemode",
+    "+tool_search"
+  ],
+  "codemode": {
+    "mode": "on"
+  },
+  "terminal": {
+    "showTerminalProgress": true,
+    "images": "kitty"
+  },
+  "markdown": {
+    "mermaid": "final"
+  }
 }

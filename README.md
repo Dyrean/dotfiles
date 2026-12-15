@@ -11,7 +11,7 @@ My personal dotfiles for various tools and applications. These configurations ar
 - **Version Control**: Git configuration and aliases
 - **Prompt**: Starship prompt configuration
 - **System Info**: Fastfetch configuration
-- **Coding Agents**: OpenCode and Pi configurations
+- **Coding Agents**: Pi configuration and shared agent skills
 
 ## 🚀 Installation
 

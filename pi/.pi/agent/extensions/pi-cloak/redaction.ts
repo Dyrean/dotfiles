@@ -69,11 +69,11 @@ export function redactText(
 
 /** Redact sensitive keys and configured patterns while preserving structured tool-result shape. */
 export function redactJson(
-  value: JsonValue,
+  value: unknown,
   patterns: CompiledCloakPattern[],
   config: RedactionConfig,
   key?: string,
-): { value: JsonValue; changed: boolean } {
+): { value: unknown; changed: boolean } {
   if (typeof value === "string") {
     if (key && SENSITIVE_KEY.test(key)) {
       return { value: repeatToLength(config.cloakCharacter ?? "*", config.cloakLength ?? value.length), changed: value.length > 0 };
