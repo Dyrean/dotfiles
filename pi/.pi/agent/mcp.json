@@ -13,6 +13,15 @@
         },
         "grep_app": {
             "url": "https://mcp.grep.app"
+        },
+        "tastelab": {
+            "command": "/home/dyrean/.local/bin/tastelab",
+            "args": [
+                "mcp"
+            ]
+        },
+        "posts": {
+            "url": "https://posts.design/mcp"
         }
     }
 }
