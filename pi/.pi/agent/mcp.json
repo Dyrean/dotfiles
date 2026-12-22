@@ -22,6 +22,9 @@
         },
         "posts": {
             "url": "https://posts.design/mcp"
+        },
+        "taste-engine": {
+            "url": "https://mcp.tastelabs.com/mcp"
         }
     }
 }

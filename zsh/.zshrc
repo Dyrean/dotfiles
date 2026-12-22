@@ -11,6 +11,7 @@ path=(
   "$HOME/go/bin"
   "$BUN_INSTALL/bin"
   "$HOME/.npm-global/bin"
+  "$HOME/.blood/bin"
   $path
 )
 
