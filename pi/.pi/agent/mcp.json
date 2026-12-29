@@ -1,30 +1,36 @@
 {
-    "mcpServers": {
-        "exa": {
-            "url": "https://mcp.exa.ai/mcp",
-            "exposure": "direct",
-            "description": "Search the public web and fetch content from known URLs"
-        },
-        "browse": {
-            "command": "/home/dyrean/.local/bin/browse",
-            "args": [
-                "mcp"
-            ]
-        },
-        "grep_app": {
-            "url": "https://mcp.grep.app"
-        },
-        "tastelab": {
-            "command": "/home/dyrean/.local/bin/tastelab",
-            "args": [
-                "mcp"
-            ]
-        },
-        "posts": {
-            "url": "https://posts.design/mcp"
-        },
-        "taste-engine": {
-            "url": "https://mcp.tastelabs.com/mcp"
-        }
+  "mcpServers": {
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp",
+      "exposure": "direct",
+      "description": "Search the public web and fetch content from known URLs"
+    },
+    "browse": {
+      "command": "/home/dyrean/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    },
+    "grep_app": {
+      "url": "https://mcp.grep.app"
+    },
+    "tastelab": {
+      "command": "/home/dyrean/.local/bin/tastelab",
+      "args": [
+        "mcp"
+      ]
+    },
+    "posts": {
+      "url": "https://posts.design/mcp"
+    },
+    "taste-engine": {
+      "url": "https://mcp.tastelabs.com/mcp"
+    },
+    "excaliself": {
+      "url": "https://draw.canbey.dev/api/mcp",
+      "headers": {
+        "Authorization": "Bearer exs_RXgYEHJD6nf2BakiIPobTuZ0SXSAblFjcmb7GqBD2aE"
+      }
     }
+  }
 }
